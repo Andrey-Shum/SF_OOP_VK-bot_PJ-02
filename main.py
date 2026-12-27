@@ -1,4 +1,5 @@
 from config import TOKEN
+from vk_bot import VKBot
 
 
 def main():
@@ -9,8 +10,15 @@ def main():
         )
         return
 
-    print("Конфигурация загружена.")
-    print("Проект готов к подключению VK-бота.")
+    try:
+        bot = VKBot()
+        bot.listen()
+
+    except KeyboardInterrupt:
+        print("\nРабота бота остановлена.")
+
+    except Exception as error:
+        print(f"Ошибка при работе бота: {error}")
 
 
 if __name__ == "__main__":
